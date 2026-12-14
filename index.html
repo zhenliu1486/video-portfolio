@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>视频作品集</title>
+  <meta name="description" content="公开视频作品集：在线播放横屏与竖屏视频，并可下载原始文件。">
+  <meta property="og:title" content="视频作品集">
+  <meta property="og:description" content="8 段视频 · 在线播放 · 原片下载">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zhenliu1486.github.io/video-portfolio/">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080a0d;
+      --bg-soft: #0e1218;
+      --panel: #121821;
+      --panel-hover: #171f2a;
+      --line: rgba(255,255,255,.09);
+      --line-strong: rgba(255,255,255,.16);
+      --text: #f4f7fb;
+      --muted: #9aa7b7;
+      --muted-2: #6f7c8d;
+      --accent: #e7c477;
+      --accent-strong: #f2d596;
+      --accent-ink: #1b1407;
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(0,0,0,.38);
+      --max-width: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% -8%, rgba(231,196,119,.16), transparent 34rem),
+        radial-gradient(circle at 88% 4%, rgba(91,132,255,.13), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(8,10,13,.76);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--accent-ink);
+      background: linear-gradient(135deg, var(--accent-strong), #b98b35);
+      box-shadow: 0 8px 24px rgba(231,196,119,.22);
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .repo-link {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+    }
+
+    main { width: min(calc(100% - 40px), var(--max-width)); margin: 0 auto; }
+
+    .hero {
+      padding: 82px 0 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+      font-weight: 800;
+    }
+
+    .hero-description {
+      margin: 22px 0 0;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .stat {
+      min-width: 132px;
+      padding: 14px 17px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    .stat span {
+      color: var(--muted-2);
+      font-size: 13px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 26px 0 24px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(18,24,33,.72);
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filter-button {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 9px 15px;
+      color: var(--muted);
+      background: transparent;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .filter-button:hover { color: var(--text); background: rgba(255,255,255,.05); }
+
+    .filter-button[aria-pressed="true"] {
+      color: var(--accent-ink);
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      border-color: rgba(255,255,255,.18);
+      font-weight: 700;
+    }
+
+    .result-count { color: var(--muted-2); font-size: 13px; padding-right: 8px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+      gap: 22px;
+      padding-bottom: 72px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+      box-shadow: 0 14px 42px rgba(0,0,0,.22);
+      transition: transform .22s ease, border-color .22s ease, background .22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #05070a;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-media video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #05070a;
+    }
+
+    .duration-badge {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(0,0,0,.58);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .card-body { padding: 18px 18px 16px; }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: -.015em;
+    }
+
+    .orientation-tag {
+      flex: 0 0 auto;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,.055);
+      font-size: 12px;
+    }
+
+    .meta {
+      margin: 7px 0 15px;
+      color: var(--muted-2);
+      font-size: 13px;
+    }
+
+    .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .download {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--text);
+      background: rgba(255,255,255,.045);
+      font-size: 13px;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .download:hover { background: rgba(231,196,119,.12); border-color: rgba(231,196,119,.35); }
+
+    .file-size { color: var(--muted-2); font-size: 12px; }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 42px;
+      color: var(--muted-2);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 54px 20px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 680px) {
+      .nav { height: 60px; }
+      .nav-links .anchor-link { display: none; }
+      .hero { padding: 56px 0 30px; }
+      .stats { gap: 9px; }
+      .stat { min-width: calc(50% - 5px); padding: 12px 14px; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .result-count { padding-left: 4px; }
+      .grid { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="返回作品集顶部">
+        <span class="brand-mark">▶</span>
+        <span>视频作品集</span>
+      </a>
+      <div class="nav-links">
+        <a class="anchor-link" href="#works">作品</a>
+        <a class="repo-link" href="https://github.com/zhenliu1486/video-portfolio" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Video Portfolio</p>
+      <h1>用影像记录每一段表达</h1>
+      <p class="hero-description">这里汇集了 8 段视频作品。点击封面播放器即可在线观看；需要保留原文件时，可使用每张卡片中的原片下载。</p>
+      <div class="stats" aria-label="作品集概览">
+        <div class="stat"><strong>8 部</strong><span>视频作品</span></div>
+        <div class="stat"><strong>约 11 分钟</strong><span>总时长</span></div>
+        <div class="stat"><strong>6 横 / 2 竖</strong><span>画面方向</span></div>
+        <div class="stat"><strong>公开访问</strong><span>无需登录</span></div>
+      </div>
+    </section>
+
+    <section id="works" aria-labelledby="works-title">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="按画面方向筛选">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-button" type="button" data-filter="horizontal" aria-pressed="false">横屏</button>
+          <button class="filter-button" type="button" data-filter="vertical" aria-pressed="false">竖屏</button>
+        </div>
+        <span class="result-count" id="result-count" aria-live="polite"></span>
+      </div>
+      <div class="grid" id="video-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 视频作品集</span>
+      <span>在线播放推荐使用最新版 Chrome、Edge、Safari 或系统浏览器。</span>
+    </div>
+  </footer>
+
+  <script>
+    const videos = [
+      {
+        number: "01",
+        title: "作品 01",
+        sourceName: "1117.MP4",
+        originalFile: "originals/01-source.mp4",
+        webFile: "videos/01.mp4",
+        poster: "posters/01.jpg",
+        durationSeconds: 98.5,
+        width: 1280,
+        height: 720,
+        orientation: "horizontal",
+        originalSizeMb: 19.52
+      },
+      {
+        number: "02",
+        title: "作品 02",
+        sourceName: "2059_raw.MP4",
+        originalFile: "originals/02-source.mp4",
+        webFile: "videos/02.mp4",
+        poster: "posters/02.jpg",
+        durationSeconds: 23.4,
+        width: 720,
+        height: 1280,
+        orientation: "vertical",
+        originalSizeMb: 4.19
+      },
+      {
+        number: "03",
+        title: "作品 03",
+        sourceName: "3169.MP4",
+        originalFile: "originals/03-source.mp4",
+        webFile: "videos/03.mp4",
+        poster: "posters/03.jpg",
+        durationSeconds: 102.4,
+        width: 1280,
+        height: 720,
+        orientation: "horizontal",
+        originalSizeMb: 21.06
+      },
+      {
+        number: "04",
+        title: "作品 04",
+        sourceName: "3171.MP4",
+        originalFile: "originals/04-source.mp4",
+        webFile: "videos/04.mp4",
+        poster: "posters/04.jpg",
+        durationSeconds: 205.0,
+        width: 966,
+        height: 544,
+        orientation: "horizontal",
+        originalSizeMb: 32.06
+      },
+      {
+        number: "05",
+        title: "作品 05",
+        sourceName: "4121_raw.MP4",
+        originalFile: "originals/05-source.mp4",
+        webFile: "videos/05.mp4",
+        poster: "posters/05.jpg",
+        durationSeconds: 46.3,
+        width: 1280,
+        height: 720,
+        orientation: "horizontal",
+        originalSizeMb: 17.77
+      },
+      {
+        number: "06",
+        title: "作品 06",
+        sourceName: "604_raw.MP4",
+        originalFile: "originals/06-source.mp4",
+        webFile: "videos/06.mp4",
+        poster: "posters/06.jpg",
+        durationSeconds: 130.6,
+        width: 1280,
+        height: 720,
+        orientation: "horizontal",
+        originalSizeMb: 53.31
+      },
+      {
+        number: "07",
+        title: "作品 07",
+        sourceName: "copy_CEB473B3-1ABA-46D4-A2AE-BB2094ED7D05.MOV",
+        originalFile: "originals/07-source.mov",
+        webFile: "videos/07.mp4",
+        poster: "posters/07.jpg",
+        durationSeconds: 19.2,
+        width: 1280,
+        height: 720,
+        orientation: "horizontal",
+        originalSizeMb: 7.44
+      },
+      {
+        number: "08",
+        title: "作品 08",
+        sourceName: "copy_D00E2905-6258-4269-A2CE-CE6F3D31E9F1.mov",
+        originalFile: "originals/08-source.mov",
+        webFile: "videos/08.mp4",
+        poster: "posters/08.jpg",
+        durationSeconds: 47.9,
+        width: 720,
+        height: 1280,
+        orientation: "vertical",
+        originalSizeMb: 19.29
+      }
+    ];
+
+    const grid = document.getElementById("video-grid");
+    const count = document.getElementById("result-count");
+    const filterButtons = document.querySelectorAll(".filter-button");
+    let activeFilter = "all";
+
+    function formatDuration(seconds) {
+      const total = Math.round(seconds);
+      const minutes = Math.floor(total / 60);
+      const rest = total % 60;
+      return minutes + ":" + String(rest).padStart(2, "0");
+    }
+
+    function orientationLabel(item) {
+      return item.orientation === "vertical" ? "竖屏" : "横屏";
+    }
+
+    function render() {
+      const visible = videos.filter((item) =>
+        activeFilter === "all" ? true : item.orientation === activeFilter
+      );
+
+      count.textContent = "显示 " + visible.length + " / " + videos.length + " 部";
+
+      if (!visible.length) {
+        grid.innerHTML = '<div class="empty-state">当前筛选下暂无作品。</div>';
+        return;
+      }
+
+      grid.innerHTML = visible.map((item) => `
+        <article class="card" data-orientation="${item.orientation}">
+          <div class="card-media">
+            <span class="duration-badge">${formatDuration(item.durationSeconds)}</span>
+            <video
+              controls
+              preload="none"
+              playsinline
+              poster="${item.poster}"
+              aria-label="${item.title}，${orientationLabel(item)}，时长 ${formatDuration(item.durationSeconds)}"
+            >
+              <source src="${item.webFile}" type="video/mp4">
+              你的浏览器不支持视频播放，可下载原片观看。
+            </video>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2>${item.title}</h2>
+              <span class="orientation-tag">${orientationLabel(item)}</span>
+            </div>
+            <p class="meta">${item.width} × ${item.height} · 原片约 ${item.originalSizeMb.toFixed(1)} MB</p>
+            <div class="card-actions">
+              <a class="download" href="${item.originalFile}" download="${item.sourceName}">
+                <span aria-hidden="true">↓</span>
+                <span>下载原片</span>
+              </a>
+              <span class="file-size">MP4 在线版</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((candidate) => {
+          candidate.setAttribute("aria-pressed", String(candidate === button));
+        });
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
